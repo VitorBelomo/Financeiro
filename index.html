@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orçamento Mensal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Orçamento Mensal</h1>
+
+    <div class="month-row">
+      <button id="prevMonthBtn" class="btn">◀</button>
+      <select id="monthSelect" class="select"></select>
+      <button id="nextMonthBtn" class="btn">▶</button>
+
+      <div class="spacer"></div>
+
+      <button id="logoutBtn" class="btn danger hidden">Sair</button>
+    </div>
+  </header>
+
+  <!-- AUTH -->
+  <section id="authSection" class="card">
+    <h2>Login</h2>
+
+    <div class="grid2">
+      <div>
+        <label>Email</label>
+        <input id="emailInput" type="email" placeholder="seuemail@gmail.com" autocomplete="email" />
+      </div>
+      <div>
+        <label>Senha</label>
+        <input id="passwordInput" type="password" placeholder="mínimo 6 caracteres" autocomplete="current-password" />
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="loginBtn" class="btn primary">Entrar</button>
+      <button id="registerBtn" class="btn">Criar conta</button>
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <main id="appSection" class="hidden">
+    <section class="cards">
+      <div class="card kpi">
+        <div class="kpi-title">Saldo inicial (do mês anterior)</div>
+        <div id="kpiCarry" class="kpi-value">R$ 0,00</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-title">Entrou</div>
+        <div id="kpiIncome" class="kpi-value">R$ 0,00</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-title">Gastou</div>
+        <div id="kpiExpense" class="kpi-value">R$ 0,00</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-title">Aportes</div>
+        <div id="kpiSavings" class="kpi-value">R$ 0,00</div>
+      </div>
+      <div class="card kpi wide">
+        <div class="kpi-title">Saldo final (rola pro próximo mês)</div>
+        <div id="kpiBalance" class="kpi-value">R$ 0,00</div>
+        <div id="kpiHint" class="kpi-hint"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lançamento rápido</h2>
+
+      <div class="form">
+        <div>
+          <label>Tipo</label>
+          <select id="typeSelect" class="select">
+            <option value="income">Receita</option>
+            <option value="expense">Despesa</option>
+            <option value="savings">Aporte (Investimento)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Valor (R$)</label>
+          <input id="valueInput" type="number" step="0.01" placeholder="0,00" />
+        </div>
+
+        <!-- Descrição (somente receita/despesa) -->
+        <div id="descBlock">
+          <label>Descrição (o que foi?)</label>
+          <input id="descInput" type="text" placeholder="ex: aluguel / ifood / salário" />
+        </div>
+
+        <!-- Investimento (somente aporte) -->
+        <div id="investmentBlock" class="hidden">
+          <label>Investimento</label>
+          <select id="investmentSelect" class="select">
+            <option value="CAIXINHA_115_CDI">Caixinha 115% CDI</option>
+            <option value="CAIXINHA_100_CDI">Caixinha 100% CDI</option>
+            <option value="CDB_100_CDI">CDB 100% CDI</option>
+            <option value="TESOURO_SELIC">Tesouro Selic</option>
+            <option value="FII_MANUAL">FII (manual - sem API)</option>
+            <option value="TESOURO_IPCA_MANUAL">Tesouro IPCA (manual - sem API)</option>
+          </select>
+          <p class="msg">* CDI/Selic calculam rendimento automático ao fechar o mês. “Manual” não calcula ainda.</p>
+        </div>
+
+        <div id="expenseExtra" class="grid2">
+          <div>
+            <label>Fixa/Variável</label>
+            <select id="kindSelect" class="select">
+              <option value="variable">Variável</option>
+              <option value="fixed">Fixa</option>
+            </select>
+          </div>
+          <div>
+            <label>Pagamento</label>
+            <select id="paymentSelect" class="select">
+              <option value="pix">Pix</option>
+              <option value="credit">Cartão (crédito)</option>
+              <option value="debit">Cartão (débito)</option>
+              <option value="cash">Dinheiro</option>
+              <option value="boleto">Boleto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>Data</label>
+            <input id="dateInput" type="date" />
+          </div>
+          <div>
+            <label>Observação</label>
+            <input id="noteInput" type="text" placeholder="opcional" />
+          </div>
+        </div>
+
+        <button id="addBtn" class="btn primary">Adicionar</button>
+        <p id="appMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lançamentos do mês</h2>
+      <div class="filters">
+        <select id="listFilter" class="select">
+          <option value="all">Todos</option>
+          <option value="income">Receitas</option>
+          <option value="expense">Despesas</option>
+          <option value="savings">Aportes</option>
+        </select>
+      </div>
+
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
